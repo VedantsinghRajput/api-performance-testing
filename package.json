@@ -1,0 +1,16 @@
+{
+  "name": "api-performance-testing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Postman/Newman API tests and k6 performance tests for the Restful-Booker practice API",
+  "scripts": {
+    "test:api": "newman run postman/restful-booker.postman_collection.json -e postman/restful-booker.postman_environment.json --reporters cli,htmlextra,json --reporter-htmlextra-export reports/newman-report.html --reporter-json-export reports/newman-summary.json",
+    "perf:smoke": "k6 run --summary-export reports/k6-smoke-summary.json k6/smoke.js",
+    "perf:load": "k6 run --summary-export reports/k6-load-summary.json k6/load.js",
+    "perf:stress": "k6 run --summary-export reports/k6-stress-summary.json k6/stress.js"
+  },
+  "devDependencies": {
+    "newman": "^6.2.3",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}
