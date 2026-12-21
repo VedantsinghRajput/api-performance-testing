@@ -1,0 +1,78 @@
+name: API and performance tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_stress:
+        description: 'Also run the stress test (about 2.5 minutes of rising load)'
+        type: boolean
+        default: false
+
+# Never run two pipelines against the shared public API at the same time.
+concurrency:
+  group: api-perf-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  newman:
+    name: Functional API tests (Newman)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Run Postman collection
+        run: npm run test:api
+
+      - name: Add results to job summary
+        if: always()
+        run: node scripts/summarize.js >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Newman report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-report
+          path: reports/
+
+  k6:
+    name: Performance tests (k6)
+    # Quality gate, step 2: only load-test an API whose functional tests pass.
+    needs: newman
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: grafana/setup-k6-action@v1
+
+      - run: mkdir -p reports
+
+      - name: Smoke test (1 VU)
+        run: k6 run --summary-export reports/k6-smoke-summary.json k6/smoke.js
+
+      - name: Load test (10 VUs)
+        run: k6 run --summary-export reports/k6-load-summary.json k6/load.js
+
+      - name: Stress test (up to 40 VUs)
+        if: github.event_name == 'workflow_dispatch' && inputs.run_stress
+        run: k6 run --summary-export reports/k6-stress-summary.json k6/stress.js
+
+      - name: Add results to job summary
+        if: always()
+        run: node scripts/summarize.js >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload k6 summaries
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-summaries
+          path: reports/
