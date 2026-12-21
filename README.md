@@ -92,6 +92,8 @@ test names flag each one. Observed on the live API:
 
 ## Sample reports
 
+![Newman HTML report: 22 requests, 61 assertions, 0 failures](docs/newman-report.png)
+
 Example outputs from a real run are in [`reports/examples/`](reports/examples/):
 the Newman HTML report (`newman-report.html`, open in a browser) and the k6 JSON summaries.
 
