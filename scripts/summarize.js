@@ -1,6 +1,8 @@
 // Turns the JSON reports in /reports into Markdown rows for METRICS.md
 // and for the GitHub Actions job summary.
-// Usage: node scripts/summarize.js
+// Usage: node scripts/summarize.js              -> Markdown tables
+//        node scripts/summarize.js --annotate   -> one GitHub Actions notice per row,
+//                                                  visible on the run page and via the API
 const fs = require('fs');
 const path = require('path');
 
@@ -16,9 +18,9 @@ const newman = read('newman-summary.json');
 if (newman) {
   const s = newman.run.stats;
   lines.push('### Newman');
-  lines.push('| Date | Requests | Assertions | Failed assertions | Avg response (ms) |');
-  lines.push('|---|---|---|---|---|');
-  lines.push(`| ${today} | ${s.requests.total} | ${s.assertions.total} | ${s.assertions.failed} | ${Math.round(newman.run.timings.responseAverage)} |`);
+  lines.push('| Date | Suite | Requests | Assertions | Failed assertions | Avg response (ms) |');
+  lines.push('|---|---|---|---|---|---|');
+  lines.push(`| ${today} | newman | ${s.requests.total} | ${s.assertions.total} | ${s.assertions.failed} | ${Math.round(newman.run.timings.responseAverage)} |`);
   lines.push('');
 }
 
@@ -41,4 +43,11 @@ if (k6Rows.length) {
   lines.push(...k6Rows);
 }
 
-console.log(lines.join('\n'));
+if (process.argv.includes('--annotate')) {
+  // Data rows start with the date; headers and separators are skipped.
+  for (const row of lines.filter((l) => l.startsWith(`| ${today}`))) {
+    console.log(`::notice title=Test results::${row}`);
+  }
+} else {
+  console.log(lines.join('\n'));
+}

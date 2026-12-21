@@ -35,7 +35,9 @@ jobs:
 
       - name: Add results to job summary
         if: always()
-        run: node scripts/summarize.js >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          node scripts/summarize.js >> "$GITHUB_STEP_SUMMARY"
+          node scripts/summarize.js --annotate
 
       - name: Upload Newman report
         if: always()
@@ -68,7 +70,9 @@ jobs:
 
       - name: Add results to job summary
         if: always()
-        run: node scripts/summarize.js >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          node scripts/summarize.js >> "$GITHUB_STEP_SUMMARY"
+          node scripts/summarize.js --annotate
 
       - name: Upload k6 summaries
         if: always()
