@@ -13,10 +13,12 @@ export const CREDENTIALS = {
 export const THINK_TIME_SECONDS = 1;
 
 // Quality-gate thresholds. If any is breached, k6 exits non-zero and CI fails.
-// See METRICS.md for the baseline run these numbers come from.
+// Baseline (3 CI runs, 10 VUs, see METRICS.md): p95 5-64 ms, 0% errors.
+// p95 < 500 ms is ~8x the slowest baseline: room for a shared free host's
+// variance, but a real slowdown (or the app cold-starting) still fails the build.
 export const THRESHOLDS = {
-  http_req_failed: ['rate<0.01'],          // under 1% of requests may fail
-  http_req_duration: ['p(95)<1500'],       // 95% of requests faster than 1.5 s
-  checks: ['rate>0.99'],                   // 99% of checks must pass
-  booking_create_duration: ['p(95)<1500'], // creating a booking stays fast too
+  http_req_failed: ['rate<0.01'],         // baseline 0%: under 1% may fail
+  http_req_duration: ['p(95)<500'],       // 95% of requests faster than 500 ms
+  checks: ['rate>0.99'],                  // 99% of checks must pass
+  booking_create_duration: ['p(95)<500'], // creating a booking stays fast too
 };
