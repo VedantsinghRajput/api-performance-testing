@@ -9,11 +9,11 @@ cloud dev container. Regenerate rows with `node scripts/summarize.js`.
 | Date | Where | Requests | Assertions | Failed | Avg response (ms) | Run |
 |---|---|---|---|---|---|---|
 | 2026-12-21 | local | 20 | 56 | 0 | 325 | first run on the live API |
-| 2026-12-21 | CI | 20 | 56 | 0 | 37 | [50787656309](https://github.com/VedantsinghRajput/project-2-/actions/runs/50787656309) |
+| 2026-12-21 | CI | 20 | 56 | 0 | 37 | [50787656309](https://github.com/VedantsinghRajput/api-performance-testing/actions/runs/50787656309) |
 | 2026-12-21 | local | 22 | 61 | 0 | n/a | after adding the invalid-dates case |
-| 2026-12-21 | CI | 22 | 61 | 0 | 39 | [50788218821](https://github.com/VedantsinghRajput/project-2-/actions/runs/50788218821) |
-| 2026-12-21 | CI | 22 | 61 | 0 | 68 | [50788225844](https://github.com/VedantsinghRajput/project-2-/actions/runs/50788225844) |
-| 2026-12-21 | CI | 22 | 61 | 0 | 13 | [50789663056](https://github.com/VedantsinghRajput/project-2-/actions/runs/50789663056) |
+| 2026-12-21 | CI | 22 | 61 | 0 | 39 | [50788218821](https://github.com/VedantsinghRajput/api-performance-testing/actions/runs/50788218821) |
+| 2026-12-21 | CI | 22 | 61 | 0 | 68 | [50788225844](https://github.com/VedantsinghRajput/api-performance-testing/actions/runs/50788225844) |
+| 2026-12-21 | CI | 22 | 61 | 0 | 13 | [50789663056](https://github.com/VedantsinghRajput/api-performance-testing/actions/runs/50789663056) |
 
 ## k6
 

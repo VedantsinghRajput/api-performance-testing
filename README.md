@@ -1,6 +1,6 @@
 # api-performance-testing
 
-[![API and performance tests](https://github.com/VedantsinghRajput/project-2-/actions/workflows/api-perf.yml/badge.svg)](https://github.com/VedantsinghRajput/project-2-/actions/workflows/api-perf.yml)
+[![API and performance tests](https://github.com/VedantsinghRajput/api-performance-testing/actions/workflows/api-perf.yml/badge.svg)](https://github.com/VedantsinghRajput/api-performance-testing/actions/workflows/api-perf.yml)
 
 Functional API tests (Postman + Newman) and performance tests (k6) for a public
 practice API, wired into GitHub Actions as a **quality gate**: if an API test fails
@@ -49,7 +49,7 @@ Postman (collection v2.1), Newman 6, newman-reporter-htmlextra, k6 1.x, Node.js 
 Needs Node.js 22+ and [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/).
 
 ```bash
-git clone https://github.com/VedantsinghRajput/project-2-.git && cd project-2-
+git clone https://github.com/VedantsinghRajput/api-performance-testing.git && cd api-performance-testing
 npm ci
 npm run test:api      # Newman: HTML report in reports/newman-report.html
 npm run perf:smoke    # k6 smoke (also perf:load, perf:stress)
@@ -71,7 +71,7 @@ The collection can also be imported into the Postman app together with
 Reports are uploaded as artifacts, and result rows appear in the run summary and as annotations.
 
 **Gate proven once:** the p95 threshold was set to an impossible 1 ms in commit
-`d342690`. [Run 50789663056](https://github.com/VedantsinghRajput/project-2-/actions/runs/50789663056)
+`d342690`. [Run 50789663056](https://github.com/VedantsinghRajput/api-performance-testing/actions/runs/50789663056)
 failed on the k6 smoke test (exit code 99, thresholds crossed) and the load test never
 ran. The threshold was then restored to 500 ms. See `METRICS.md` for how the
 thresholds were chosen.
