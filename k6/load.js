@@ -2,7 +2,7 @@
 // 10 VUs is a modest, realistic load for a shared public demo API.
 import { sleep } from 'k6';
 import { THRESHOLDS, THINK_TIME_SECONDS } from './config.js';
-import { getToken, bookingJourney } from './helpers.js';
+import { bookingJourney } from './helpers.js';
 
 export const options = {
   stages: [
@@ -13,11 +13,7 @@ export const options = {
   thresholds: THRESHOLDS,
 };
 
-export function setup() {
-  return { token: getToken() };
-}
-
-export default function (data) {
-  bookingJourney(data.token);
+export default function () {
+  bookingJourney();
   sleep(THINK_TIME_SECONDS);
 }

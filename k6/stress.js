@@ -3,7 +3,7 @@
 // public service after it has already broken.
 import { sleep } from 'k6';
 import { THINK_TIME_SECONDS } from './config.js';
-import { getToken, bookingJourney } from './helpers.js';
+import { bookingJourney } from './helpers.js';
 
 export const options = {
   stages: [
@@ -20,11 +20,7 @@ export const options = {
   },
 };
 
-export function setup() {
-  return { token: getToken() };
-}
-
-export default function (data) {
-  bookingJourney(data.token);
+export default function () {
+  bookingJourney();
   sleep(THINK_TIME_SECONDS);
 }

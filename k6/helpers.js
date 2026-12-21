@@ -7,10 +7,16 @@ import { BASE_URL, CREDENTIALS } from './config.js';
 // Custom metrics: how long "create booking" takes, and how many bookings we made.
 export const bookingCreateDuration = new Trend('booking_create_duration', true);
 export const bookingsCreated = new Counter('bookings_created');
+// Restful-Booker clears its tokens when it resets its data (about every 10 minutes),
+// so a long test must log in again when the API starts answering 403.
+export const tokenRefreshes = new Counter('token_refreshes');
 
 const JSON_HEADERS = { 'Content-Type': 'application/json', Accept: 'application/json' };
 
-// Called once in setup(): every virtual user shares this token.
+// Each virtual user (VU) logs in once and keeps its token in this variable.
+// Module variables are separate for every VU in k6.
+let vuToken = null;
+
 export function getToken() {
   const res = http.post(`${BASE_URL}/auth`, JSON.stringify(CREDENTIALS), {
     headers: JSON_HEADERS,
@@ -43,10 +49,28 @@ export function ping() {
   check(res, { 'ping: status 201': (r) => r.status === 201 });
 }
 
+// Sends a request that needs auth. If the token was cleared (403), logs in
+// once more and retries, so a server-side reset is not counted as a failure.
+function authorisedRequest(method, url, body, name) {
+  if (!vuToken) vuToken = getToken();
+  const send = () => http.request(method, url, body, {
+    headers: { ...JSON_HEADERS, Cookie: `token=${vuToken}` },
+    tags: { name },
+    // A 403 here is expected and handled below, so don't count it as a failed request.
+    responseCallback: http.expectedStatuses({ min: 200, max: 299 }, 403),
+  });
+  let res = send();
+  if (res.status === 403) {
+    tokenRefreshes.add(1);
+    vuToken = getToken();
+    res = send();
+  }
+  return res;
+}
+
 // One realistic journey: create -> read -> partial update -> delete.
 // Deleting at the end keeps the public database from filling up with test data.
-export function bookingJourney(token) {
-  const authHeaders = { ...JSON_HEADERS, Cookie: `token=${token}` };
+export function bookingJourney() {
   let bookingId;
 
   group('create booking', () => {
@@ -82,10 +106,11 @@ export function bookingJourney(token) {
   });
 
   group('update booking', () => {
-    const res = http.patch(
+    const res = authorisedRequest(
+      'PATCH',
       `${BASE_URL}/booking/${bookingId}`,
       JSON.stringify({ additionalneeds: 'Late checkout' }),
-      { headers: authHeaders, tags: { name: 'PATCH /booking/:id' } },
+      'PATCH /booking/:id',
     );
     check(res, {
       'update: status 200': (r) => r.status === 200,
@@ -94,10 +119,7 @@ export function bookingJourney(token) {
   });
 
   group('delete booking', () => {
-    const res = http.del(`${BASE_URL}/booking/${bookingId}`, null, {
-      headers: authHeaders,
-      tags: { name: 'DELETE /booking/:id' },
-    });
+    const res = authorisedRequest('DELETE', `${BASE_URL}/booking/${bookingId}`, null, 'DELETE /booking/:id');
     // Restful-Booker answers a successful delete with 201.
     check(res, { 'delete: status 201': (r) => r.status === 201 });
   });

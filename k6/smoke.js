@@ -2,7 +2,7 @@
 // before spending time on bigger tests.
 import { sleep } from 'k6';
 import { THRESHOLDS, THINK_TIME_SECONDS } from './config.js';
-import { getToken, ping, bookingJourney } from './helpers.js';
+import { ping, bookingJourney } from './helpers.js';
 
 export const options = {
   vus: 1,
@@ -10,12 +10,8 @@ export const options = {
   thresholds: THRESHOLDS,
 };
 
-export function setup() {
-  return { token: getToken() };
-}
-
-export default function (data) {
+export default function () {
   ping();
-  bookingJourney(data.token);
+  bookingJourney();
   sleep(THINK_TIME_SECONDS);
 }
