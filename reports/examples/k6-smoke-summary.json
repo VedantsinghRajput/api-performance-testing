@@ -1,0 +1,262 @@
+{
+    "metrics": {
+        "http_req_receiving": {
+            "p(95)": 0.146376,
+            "avg": 0.09156757692307695,
+            "min": 0.066007,
+            "med": 0.07456199999999999,
+            "max": 0.302818,
+            "p(90)": 0.1111085
+        },
+        "http_req_connecting": {
+            "avg": 0.006946307692307692,
+            "min": 0,
+            "med": 0,
+            "max": 0.180604,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "data_received": {
+            "count": 15082,
+            "rate": 2308.989775029788
+        },
+        "booking_create_duration": {
+            "avg": 44.3750366,
+            "min": 42.132187,
+            "med": 45.159307,
+            "max": 45.892867,
+            "p(90)": 45.609942600000004,
+            "p(95)": 45.7514048,
+            "thresholds": {
+                "p(95)<1500": false
+            }
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "http_req_sending": {
+            "p(95)": 0.15399575000000001,
+            "avg": 0.10435488461538463,
+            "min": 0.060261,
+            "med": 0.0948585,
+            "max": 0.265089,
+            "p(90)": 0.1290265
+        },
+        "data_sent": {
+            "count": 4491,
+            "rate": 687.5529160362537
+        },
+        "http_req_waiting": {
+            "avg": 44.21400961538461,
+            "min": 41.647085,
+            "med": 43.857324,
+            "max": 49.9265,
+            "p(90)": 47.481277,
+            "p(95)": 49.2532395
+        },
+        "iterations": {
+            "count": 5,
+            "rate": 0.7654786417682627
+        },
+        "iteration_duration": {
+            "max": 1638.356285,
+            "p(90)": 1474.024379,
+            "p(95)": 1556.190332,
+            "avg": 1306.2799840000002,
+            "min": 1212.835994,
+            "med": 1226.373939
+        },
+        "checks": {
+            "passes": 47,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "group_duration": {
+            "avg": 47.134534,
+            "min": 42.177078,
+            "med": 44.692121,
+            "max": 93.128893,
+            "p(90)": 48.1296225,
+            "p(95)": 52.39898060000003
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 44.40993207692308,
+            "min": 41.923247,
+            "med": 44.048835,
+            "max": 50.073607,
+            "p(90)": 47.646249999999995,
+            "p(95)": 49.447849
+        },
+        "http_req_tls_handshaking": {
+            "avg": 3.7995887307692304,
+            "min": 0,
+            "med": 0,
+            "max": 98.789307,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_blocked": {
+            "avg": 13.978689038461539,
+            "min": 0.000314,
+            "med": 0.00040649999999999996,
+            "max": 363.434877,
+            "p(90)": 0.0007235,
+            "p(95)": 0.00079175
+        },
+        "vus_max": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "http_reqs": {
+            "count": 26,
+            "rate": 3.9804889371949663
+        },
+        "bookings_created": {
+            "count": 5,
+            "rate": 0.7654786417682627
+        },
+        "http_req_failed": {
+            "fails": 26,
+            "passes": 0,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_duration": {
+            "med": 44.048835,
+            "max": 50.073607,
+            "p(90)": 47.646249999999995,
+            "p(95)": 49.447849,
+            "avg": 44.40993207692308,
+            "min": 41.923247,
+            "thresholds": {
+                "p(95)<1500": false
+            }
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "create booking": {
+                "name": "create booking",
+                "path": "::create booking",
+                "id": "8212eaf91b5946484784e21d860932c8",
+                "groups": {},
+                "checks": {
+                    "create: status 200": {
+                        "name": "create: status 200",
+                        "path": "::create booking::create: status 200",
+                        "id": "f1c4f7035aac4fcbb89014e9edad9dae",
+                        "passes": 5,
+                        "fails": 0
+                    },
+                    "create: has bookingid": {
+                        "name": "create: has bookingid",
+                        "path": "::create booking::create: has bookingid",
+                        "id": "9cfc3e81f1eff8b6dfdd21634f2d5053",
+                        "passes": 5,
+                        "fails": 0
+                    },
+                    "create: firstname echoed": {
+                        "name": "create: firstname echoed",
+                        "path": "::create booking::create: firstname echoed",
+                        "id": "ca053805d8cacaab03064bb09057fda4",
+                        "passes": 5,
+                        "fails": 0
+                    }
+                }
+            },
+            "read booking": {
+                "checks": {
+                    "read: status 200": {
+                        "id": "c34c4605362f6c8a949a204b5b7c06bc",
+                        "passes": 5,
+                        "fails": 0,
+                        "name": "read: status 200",
+                        "path": "::read booking::read: status 200"
+                    },
+                    "read: dates present": {
+                        "passes": 5,
+                        "fails": 0,
+                        "name": "read: dates present",
+                        "path": "::read booking::read: dates present",
+                        "id": "4f8a8dcd303dd68a8411401c1f454393"
+                    }
+                },
+                "name": "read booking",
+                "path": "::read booking",
+                "id": "7d2a6953a5028162db0871876f113e81",
+                "groups": {}
+            },
+            "update booking": {
+                "id": "eb241dfe4420990e7d5b7ad9ea11343e",
+                "groups": {},
+                "checks": {
+                    "auth: status 200": {
+                        "path": "::update booking::auth: status 200",
+                        "id": "185b7b32c4759cd94146bbaeda78ba86",
+                        "passes": 1,
+                        "fails": 0,
+                        "name": "auth: status 200"
+                    },
+                    "auth: token returned": {
+                        "fails": 0,
+                        "name": "auth: token returned",
+                        "path": "::update booking::auth: token returned",
+                        "id": "ef69c765263697c1f22ac9bf580bf84a",
+                        "passes": 1
+                    },
+                    "update: status 200": {
+                        "path": "::update booking::update: status 200",
+                        "id": "bf65d6f4f4820bb129eb6846bc0888aa",
+                        "passes": 5,
+                        "fails": 0,
+                        "name": "update: status 200"
+                    },
+                    "update: field changed": {
+                        "passes": 5,
+                        "fails": 0,
+                        "name": "update: field changed",
+                        "path": "::update booking::update: field changed",
+                        "id": "0f77e33bb5d22759f33bccdb69937baa"
+                    }
+                },
+                "name": "update booking",
+                "path": "::update booking"
+            },
+            "delete booking": {
+                "id": "89b83efe14a780fd11411e2d19c3b3ae",
+                "groups": {},
+                "checks": {
+                    "delete: status 201": {
+                        "name": "delete: status 201",
+                        "path": "::delete booking::delete: status 201",
+                        "id": "9e5d0be91321981acf91eb17cfdfc7b3",
+                        "passes": 5,
+                        "fails": 0
+                    }
+                },
+                "name": "delete booking",
+                "path": "::delete booking"
+            }
+        },
+        "checks": {
+            "ping: status 201": {
+                "passes": 5,
+                "fails": 0,
+                "name": "ping: status 201",
+                "path": "::ping: status 201",
+                "id": "f8677e6dca6fe05c5eb59340ae2b9b68"
+            }
+        }
+    }
+}
