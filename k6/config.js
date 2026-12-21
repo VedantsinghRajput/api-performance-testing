@@ -18,7 +18,7 @@ export const THINK_TIME_SECONDS = 1;
 // variance, but a real slowdown (or the app cold-starting) still fails the build.
 export const THRESHOLDS = {
   http_req_failed: ['rate<0.01'],         // baseline 0%: under 1% may fail
-  http_req_duration: ['p(95)<500'],       // 95% of requests faster than 500 ms
+  http_req_duration: ['p(95)<1'],         // TEMPORARY: deliberately impossible, proves the gate fails
   checks: ['rate>0.99'],                  // 99% of checks must pass
   booking_create_duration: ['p(95)<500'], // creating a booking stays fast too
 };
